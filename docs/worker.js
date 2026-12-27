@@ -135,15 +135,17 @@ async function parseBilibili(url, finalUrl, html) {
   const bvid = firstMatch(finalUrl + " " + url + " " + html, /(BV[0-9A-Za-z]{10})/);
   const aid = firstMatch(finalUrl, /\/av(\d+)/);
   if (!bvid && !aid) { const f = {}; scrapeGeneric(html, f); return { title: pageTitle(html), ...pick(f) }; }
-  const viewUrl = bvid
-    ? "https://api.bilibili.com/x/web-interface/view?bvid=" + bvid
-    : "https://api.bilibili.com/x/web-interface/view?aid=" + aid;
-  const view = await (await fetch(viewUrl, { headers: headers(UA_DESKTOP, "https://www.bilibili.com/") })).json();
-  const data = view.data;
-  if (!data) throw new Error("B站接口未返回视频信息（可能需登录或已删除）");
-  const cid = data.cid, bv = data.bvid || bvid;
+  // view 接口对机房 IP 常返回反爬 HTML，改用 pagelist 取 cid
+  const listUrl = bvid
+    ? "https://api.bilibili.com/x/player/pagelist?bvid=" + bvid
+    : "https://api.bilibili.com/x/player/pagelist?aid=" + aid;
+  const list = await (await fetch(listUrl, { headers: headers(UA_DESKTOP, "https://www.bilibili.com/") })).json().catch(() => null);
+  const page = list && list.data && list.data[0];
+  if (!page) throw new Error("B站接口未返回视频信息（可能需登录或已删除）");
+  const data = { title: page.part || "B站视频" };
+  const cid = page.cid, bv = bvid;
   // fnval=16 取 DASH，优先只要音频流（更小、解码更快）
-  const playUrl = `https://api.bilibili.com/x/player/playurl?bvid=${bv}&cid=${cid}&fnval=16&fnver=0&fourk=1`;
+  const playUrl = "https://api.bilibili.com/x/player/playurl?" + (bv ? "bvid=" + bv : "aid=" + aid) + `&cid=${cid}&fnval=16&fnver=0&fourk=1`;
   const play = await (await fetch(playUrl, {
     headers: headers(UA_DESKTOP, "https://www.bilibili.com/video/" + bv),
   })).json();
