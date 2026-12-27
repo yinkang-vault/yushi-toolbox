@@ -98,7 +98,7 @@
   <!-- 第一步：输入 -->
   <section class="card">
     <h2><span class="step">1</span>获取视频音乐</h2>
-    <p class="hint">支持抖音、B站、微博、小红书、X、YouTube 等公开视频链接（需先在下方设置解析服务）。</p>
+    <p class="hint">支持抖音、B站、微博、小红书、X、YouTube 等公开视频链接。抖音优先直连解析。</p>
     <textarea id="linkInput" rows="2" placeholder="粘贴视频链接或分享文案…"></textarea>
     <button class="btn" id="parseBtn">解析并提取音乐</button>
     <div class="or">— 或者 —</div>
@@ -300,7 +300,7 @@ $("parseBtn").onclick = async () => {
       } catch (e) {
         errors.push("抖音直连: " + e.message);
         if (!api) throw e;
-        setStatus($("status1"), "直连解析失败，改走解析服务…");
+        setStatus($("status1"), "直连解析失败（" + errors.join("；") + "），改走解析服务…");
       }
     }
     if (!api) {
@@ -309,7 +309,7 @@ $("parseBtn").onclick = async () => {
       return;
     }
     setStatus($("status1"), "正在解析链接…");
-    const resp = await fetch(api + "/parse?url=" + encodeURIComponent(url));
+    const resp = await fetchTimeout(api + "/parse?url=" + encodeURIComponent(url), 15000).catch(e => { throw new Error("解析服务连接失败（" + (e.name === "AbortError" ? "超时，国内可能需 VPN" : e.message) + "）"); });
     const data = await resp.json().catch(() => null);
     if (!resp.ok || !data || data.error) throw new Error((data && data.error) || ("解析服务返回 " + resp.status));
     const mediaUrl = data.audioUrl || data.videoUrl;
