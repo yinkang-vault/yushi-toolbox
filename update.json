@@ -1,1 +1,1 @@
-{"versionCode":13,"versionName":"4.8","apkUrl":"https://github.com/yinkang-vault/yushi-toolbox/releases/download/V4.8/yushi-toolbox.apk","notes":"修复提取音频试听：改为应用内播放（可暂停，带进度），我的作品里的音频/铃声也可直接在应用内播放；生成铃声后可试听。","force":false}
+{"versionCode":14,"versionName":"4.9","apkUrl":"https://github.com/yinkang-vault/yushi-toolbox/releases/download/V4.9/yushi-toolbox.apk","notes":"更新检测与下载走国内镜像通道，不开 VPN 也能更新：检查走 jsDelivr 等多通道，下载自动切换镜像，失败自动重试。","force":false}
