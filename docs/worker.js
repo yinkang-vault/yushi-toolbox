@@ -131,6 +131,21 @@ async function parseDouyin(url, html, finalUrl) {
   return { title: pageTitle(html) || "抖音/TikTok 视频", ...pick(found) };
 }
 
+
+async function biliJson(url, referer) {
+  // B站对机房 IP 有风控，先取 buvid 指纹 cookie 再请求接口
+  let cookie = "";
+  try {
+    const spi = await (await fetch("https://api.bilibili.com/x/frontend/finger/spi",
+      { headers: headers(UA_DESKTOP, "https://www.bilibili.com/") })).json();
+    if (spi.data) cookie = `buvid3=${spi.data.b_3}; buvid4=${spi.data.b_4}`;
+  } catch (e) { /* 无 cookie 也试 */ }
+  const h = headers(UA_DESKTOP, referer || "https://www.bilibili.com/");
+  if (cookie) h["Cookie"] = cookie;
+  const resp = await fetch(url, { headers: h });
+  return resp.json().catch(() => null);
+}
+
 async function parseBilibili(url, finalUrl, html) {
   const bvid = firstMatch(finalUrl + " " + url + " " + html, /(BV[0-9A-Za-z]{10})/);
   const aid = firstMatch(finalUrl, /\/av(\d+)/);
@@ -139,16 +154,14 @@ async function parseBilibili(url, finalUrl, html) {
   const listUrl = bvid
     ? "https://api.bilibili.com/x/player/pagelist?bvid=" + bvid
     : "https://api.bilibili.com/x/player/pagelist?aid=" + aid;
-  const list = await (await fetch(listUrl, { headers: headers(UA_DESKTOP, "https://www.bilibili.com/") })).json().catch(() => null);
+  const list = await biliJson(listUrl);
   const page = list && list.data && list.data[0];
   if (!page) throw new Error("B站接口未返回视频信息（可能需登录或已删除）");
   const data = { title: page.part || "B站视频" };
   const cid = page.cid, bv = bvid;
   // fnval=16 取 DASH，优先只要音频流（更小、解码更快）
   const playUrl = "https://api.bilibili.com/x/player/playurl?" + (bv ? "bvid=" + bv : "aid=" + aid) + `&cid=${cid}&fnval=16&fnver=0&fourk=1`;
-  const play = await (await fetch(playUrl, {
-    headers: headers(UA_DESKTOP, "https://www.bilibili.com/video/" + bv),
-  })).json();
+  const play = await biliJson(playUrl, "https://www.bilibili.com/video/" + bv) || {};
   const pd = play.data || {};
   const audios = (pd.dash && pd.dash.audio) || [];
   if (audios.length) {
