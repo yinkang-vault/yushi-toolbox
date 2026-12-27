@@ -182,7 +182,7 @@ function getCtx() {
 }
 
 /* ---------- 设置 ---------- */
-$("apiInput").value = localStorage.getItem("ringtone_api") || "";
+$("apiInput").value = localStorage.getItem("ringtone_api") || "https://ringtone-parse.shiyk1986.workers.dev";
 $("saveApiBtn").onclick = () => {
   const v = $("apiInput").value.trim().replace(/\/+$/, "");
   localStorage.setItem("ringtone_api", v);
@@ -195,7 +195,7 @@ function extractUrl(text) {
   return m ? m[0] : "";
 }
 $("parseBtn").onclick = async () => {
-  const api = (localStorage.getItem("ringtone_api") || "").replace(/\/+$/, "");
+  const api = (localStorage.getItem("ringtone_api") || "https://ringtone-parse.shiyk1986.workers.dev").replace(/\/+$/, "");
   const url = extractUrl($("linkInput").value);
   if (!url) { setStatus($("status1"), "请先粘贴视频链接。", true); return; }
   if (!api) {
