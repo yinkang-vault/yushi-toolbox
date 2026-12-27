@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>视频转铃声 · 与时百宝箱</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="视频转铃声">
+<meta name="theme-color" content="#e8f6f0">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="icon" href="data:image/png;base64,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">
+<link rel="manifest" href="manifest.webmanifest">
+<script src="https://cdn.jsdelivr.net/npm/lamejs@1.2.1/lame.min.js"></script>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+    color: #17352c;
+    background:
+      radial-gradient(420px 300px at 12% -4%, rgba(94,234,212,.55), transparent 65%),
+      radial-gradient(460px 340px at 96% 6%, rgba(125,211,252,.5), transparent 65%),
+      radial-gradient(520px 420px at 50% 108%, rgba(249,168,212,.38), transparent 65%),
+      linear-gradient(165deg, #eefaf4 0%, #e8f6f0 45%, #e3f2fb 100%);
+    min-height: 100vh;
+    padding: calc(env(safe-area-inset-top) + 18px) 18px calc(env(safe-area-inset-bottom) + 36px);
+  }
+  .wrap { max-width: 560px; margin: 0 auto; }
+  .pill {
+    display: inline-block; padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 600;
+    background: rgba(255,255,255,.55); border: 1px solid rgba(255,255,255,.85);
+    box-shadow: 0 4px 14px rgba(45,140,110,.14); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  }
+  h1 { font-size: 30px; margin: 14px 0 4px; letter-spacing: .5px; }
+  .sub { color: #4c6f63; font-size: 14px; margin: 0 0 18px; }
+  .card {
+    background: linear-gradient(150deg, rgba(255,255,255,.72), rgba(255,255,255,.42));
+    border: 1px solid rgba(255,255,255,.9);
+    border-radius: 26px; padding: 18px; margin-bottom: 16px;
+    box-shadow: 0 12px 30px rgba(45,140,110,.16), inset 0 1px 0 rgba(255,255,255,.95);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  }
+  .card h2 { font-size: 17px; margin: 0 0 6px; display: flex; align-items: center; gap: 10px; }
+  .step {
+    width: 26px; height: 26px; border-radius: 9px; flex: none; color: #fff; font-size: 14px; font-weight: 700;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: linear-gradient(140deg, #14b8a6, #06b6d4); box-shadow: 0 5px 12px rgba(20,184,166,.4);
+  }
+  .hint { color: #5b7d70; font-size: 13px; line-height: 1.6; margin: 6px 0 12px; }
+  textarea, input[type=text], input[type=url] {
+    width: 100%; border: 1px solid rgba(23,53,44,.12); border-radius: 16px; padding: 13px 14px;
+    font-size: 15px; background: rgba(255,255,255,.75); color: #17352c; outline: none; font-family: inherit;
+  }
+  textarea:focus, input:focus { border-color: #14b8a6; box-shadow: 0 0 0 3px rgba(20,184,166,.18); }
+  .btn {
+    display: block; width: 100%; border: none; cursor: pointer; border-radius: 999px;
+    padding: 15px 18px; font-size: 16px; font-weight: 700; color: #fff; margin-top: 12px;
+    background: linear-gradient(135deg, #14b8a6, #0891b2);
+    box-shadow: 0 10px 22px rgba(13,148,136,.35); transition: transform .12s, opacity .12s;
+  }
+  .btn:active { transform: scale(.985); }
+  .btn:disabled { opacity: .45; box-shadow: none; }
+  .btn.pink { background: linear-gradient(135deg, #a855f7, #ec4899); box-shadow: 0 10px 22px rgba(192,38,211,.3); }
+  .btn.ghost {
+    background: rgba(255,255,255,.65); color: #0f766e; border: 1px solid rgba(20,184,166,.45); box-shadow: none;
+  }
+  .row { display: flex; gap: 10px; }
+  .row > * { flex: 1; }
+  .or { text-align: center; color: #7fa294; font-size: 12.5px; margin: 14px 0 2px; }
+  .status { font-size: 13.5px; line-height: 1.6; margin-top: 12px; color: #0f766e; white-space: pre-wrap; word-break: break-word; }
+  .status.err { color: #be123c; }
+  .bar { height: 8px; border-radius: 99px; background: rgba(23,53,44,.1); overflow: hidden; margin-top: 10px; display: none; }
+  .bar i { display: block; height: 100%; width: 0; border-radius: 99px; background: linear-gradient(90deg, #14b8a6, #06b6d4); transition: width .2s; }
+  #waveBox { position: relative; margin-top: 6px; }
+  canvas#wave { width: 100%; height: 110px; display: block; border-radius: 16px; background: rgba(255,255,255,.55); touch-action: none; }
+  .times { display: flex; justify-content: space-between; font-size: 13px; color: #4c6f63; margin-top: 8px; font-variant-numeric: tabular-nums; }
+  .times b { color: #0f766e; }
+  input[type=range] { width: 100%; accent-color: #14b8a6; height: 34px; margin: 0; }
+  .sliderLabel { font-size: 13px; color: #4c6f63; display: flex; justify-content: space-between; margin-top: 6px; }
+  .fadeRow { display: flex; gap: 14px; }
+  .fadeRow > div { flex: 1; }
+  details { margin-top: 4px; }
+  summary { font-size: 14.5px; font-weight: 600; cursor: pointer; padding: 4px 0; }
+  ol.steps { margin: 10px 0 4px; padding-left: 20px; font-size: 13.5px; line-height: 1.85; color: #33544a; }
+  .hidden { display: none !important; }
+  .notice { font-size: 12.5px; color: #7fa294; line-height: 1.7; text-align: center; margin-top: 6px; }
+  audio { width: 100%; margin-top: 12px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="pill">✦ 与时百宝箱</span>
+  <h1>视频转铃声</h1>
+  <p class="sub">粘贴视频链接或上传视频，提取音乐，选一段做成 iPhone 铃声</p>
+
+  <!-- 第一步：输入 -->
+  <section class="card">
+    <h2><span class="step">1</span>获取视频音乐</h2>
+    <p class="hint">支持抖音、B站、微博、小红书、X、YouTube 等公开视频链接（需先在下方设置解析服务）。</p>
+    <textarea id="linkInput" rows="2" placeholder="粘贴视频链接或分享文案…"></textarea>
+    <button class="btn" id="parseBtn">解析并提取音乐</button>
+    <div class="or">— 或者 —</div>
+    <button class="btn ghost" id="uploadBtn">上传视频 / 音频文件（本地处理）</button>
+    <input type="file" id="fileInput" accept="video/*,audio/*,.mp4,.mov,.m4a,.mp3,.wav,.aac" class="hidden">
+    <div class="bar" id="dlBar"><i></i></div>
+    <div class="status" id="status1"></div>
+  </section>
+
+  <!-- 第二步：选段 -->
+  <section class="card hidden" id="editCard">
+    <h2><span class="step">2</span>选择铃声片段</h2>
+    <p class="hint" id="trackInfo"></p>
+    <div id="waveBox"><canvas id="wave"></canvas></div>
+    <div class="times"><span>开始 <b id="tStart">0.0s</b></span><span>时长 <b id="tLen">0.0s</b> / 30s</span><span>结束 <b id="tEnd">0.0s</b></span></div>
+    <div class="sliderLabel"><span>开始位置</span><span>也可直接在波形上拖动</span></div>
+    <input type="range" id="startRange" min="0" max="1000" value="0">
+    <div class="sliderLabel"><span>结束位置</span></div>
+    <input type="range" id="endRange" min="0" max="1000" value="1000">
+    <div class="fadeRow">
+      <div>
+        <div class="sliderLabel"><span>淡入</span><span id="fadeInVal">1.0s</span></div>
+        <input type="range" id="fadeIn" min="0" max="50" value="10">
+      </div>
+      <div>
+        <div class="sliderLabel"><span>淡出</span><span id="fadeOutVal">1.0s</span></div>
+        <input type="range" id="fadeOut" min="0" max="50" value="10">
+      </div>
+    </div>
+    <button class="btn ghost" id="previewBtn">▶ 试听片段</button>
+  </section>
+
+  <!-- 第三步：生成 -->
+  <section class="card hidden" id="makeCard">
+    <h2><span class="step">3</span>生成铃声</h2>
+    <button class="btn pink" id="makeBtn">生成铃声文件（MP3）</button>
+    <div class="status" id="status3"></div>
+    <audio id="resultAudio" controls class="hidden"></audio>
+    <button class="btn hidden" id="shareBtn">分享 / 保存铃声</button>
+    <details>
+      <summary>怎么设为 iPhone 铃声？</summary>
+      <ol class="steps">
+        <li><b>iOS 26 及以上：</b>点「分享 / 保存铃声」，在分享面板里选「存储到文件」；打开「文件」App，长按铃声文件 →「共享」→ 往下滑点「用作铃声」，即设为来电铃声。</li>
+        <li><b>旧版 iOS：</b>先把铃声存到「文件」，再打开免费的「库乐队」（GarageBand）导入这段音频，点「共享」→「电话铃声」→「导出」，选择「标准电话铃声」或「标准短信铃声」。</li>
+        <li>铃声最长 30 秒，本工具已自动限制。</li>
+      </ol>
+    </details>
+  </section>
+
+  <!-- 设置 -->
+  <section class="card">
+    <details id="settingsBox">
+      <summary>⚙️ 解析服务设置</summary>
+      <p class="hint">链接解析需要一个解析服务（免费部署方法见项目 README 的 Cloudflare Worker 步骤）。部署后把 Worker 地址填在这里，例如 https://ringtone-parse.xxx.workers.dev 。不填则只能用上传文件方式。</p>
+      <input type="url" id="apiInput" placeholder="https://你的解析服务地址">
+      <button class="btn ghost" id="saveApiBtn">保存设置</button>
+      <div class="status" id="statusApi"></div>
+    </details>
+  </section>
+
+  <p class="notice">仅处理公开内容，请只下载你有权使用的音乐，尊重作者版权与平台规则。<br>上传文件在本机浏览器内处理，不会上传到服务器。</p>
+</div>
+
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const MAX_LEN = 30;
+let audioCtx = null, audioBuffer = null, trackTitle = "铃声";
+let selStart = 0, selEnd = 0, peaks = [];
+let previewSrc = null, previewStartAt = 0, previewTimer = null, resultBlob = null, resultName = "ringtone.mp3";
+
+function setStatus(el, msg, isErr) {
+  el.textContent = msg || "";
+  el.className = "status" + (isErr ? " err" : "");
+}
+function fmt(s) { return s.toFixed(1) + "s"; }
+function getCtx() {
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  if (audioCtx.state === "suspended") audioCtx.resume();
+  return audioCtx;
+}
+
+/* ---------- 设置 ---------- */
+$("apiInput").value = localStorage.getItem("ringtone_api") || "";
+$("saveApiBtn").onclick = () => {
+  const v = $("apiInput").value.trim().replace(/\/+$/, "");
+  localStorage.setItem("ringtone_api", v);
+  setStatus($("statusApi"), v ? "已保存：" + v : "已清空，将使用上传文件方式。");
+};
+
+/* ---------- 输入：链接解析 ---------- */
+function extractUrl(text) {
+  const m = text.match(/https?:\/\/[^\s"'<>]+/);
+  return m ? m[0] : "";
+}
+$("parseBtn").onclick = async () => {
+  const api = (localStorage.getItem("ringtone_api") || "").replace(/\/+$/, "");
+  const url = extractUrl($("linkInput").value);
+  if (!url) { setStatus($("status1"), "请先粘贴视频链接。", true); return; }
+  if (!api) {
+    setStatus($("status1"), "还没有配置解析服务，链接解析暂时用不了。\n请按页面底部「解析服务设置」部署免费的 Cloudflare Worker 后填入地址；或先用下面的「上传视频 / 音频文件」方式。", true);
+    $("settingsBox").open = true;
+    return;
+  }
+  const btn = $("parseBtn"); btn.disabled = true;
+  try {
+    setStatus($("status1"), "正在解析链接…");
+    const resp = await fetch(api + "/parse?url=" + encodeURIComponent(url));
+    const data = await resp.json().catch(() => null);
+    if (!resp.ok || !data || data.error) throw new Error((data && data.error) || ("解析服务返回 " + resp.status));
+    const mediaUrl = data.audioUrl || data.videoUrl;
+    if (!mediaUrl) throw new Error("没有找到可提取的音乐源。");
+    trackTitle = (data.title || "铃声").slice(0, 40);
+    setStatus($("status1"), "已解析：" + trackTitle + "\n正在下载音乐…");
+    const buf = await downloadWithProgress(api + "/proxy?url=" + encodeURIComponent(mediaUrl));
+    await loadAudio(buf, trackTitle);
+  } catch (e) {
+    setStatus($("status1"), "解析失败：" + e.message + "\n可换个链接重试，或用上传文件方式。", true);
+  } finally { btn.disabled = false; $("dlBar").style.display = "none"; }
+};
+
+async function downloadWithProgress(url) {
+  const resp = await fetch(url);
+  if (!resp.ok) throw new Error("下载失败（" + resp.status + "）");
+  const total = +resp.headers.get("Content-Length") || 0;
+  if (!resp.body || !resp.body.getReader) return await resp.arrayBuffer();
+  const reader = resp.body.getReader();
+  const chunks = []; let got = 0;
+  $("dlBar").style.display = "block";
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    chunks.push(value); got += value.length;
+    if (total) $("dlBar").firstElementChild.style.width = Math.min(100, got / total * 100) + "%";
+    setStatus($("status1"), "正在下载音乐… " + (got / 1048576).toFixed(1) + " MB" + (total ? " / " + (total / 1048576).toFixed(1) + " MB" : ""));
+  }
+  const out = new Uint8Array(got); let off = 0;
+  for (const c of chunks) { out.set(c, off); off += c.length; }
+  return out.buffer;
+}
+
+/* ---------- 输入：上传文件 ---------- */
+$("uploadBtn").onclick = () => $("fileInput").click();
+$("fileInput").onchange = async () => {
+  const f = $("fileInput").files[0];
+  if (!f) return;
+  trackTitle = f.name.replace(/\.[^.]+$/, "").slice(0, 40) || "铃声";
+  setStatus($("status1"), "正在读取文件…");
+  try { await loadAudio(await f.arrayBuffer(), trackTitle); }
+  catch (e) { setStatus($("status1"), e.message, true); }
+};
+
+/* ---------- 解码 + 波形 ---------- */
+async function loadAudio(arrayBuffer, title) {
+  const ctx = getCtx();
+  try {
+    audioBuffer = await ctx.decodeAudioData(arrayBuffer.slice(0));
+  } catch (e) {
+    throw new Error("无法解码这个文件的音频。iOS Safari 对部分编码支持有限，请换 mp4 / m4a / mp3 格式的视频或音频再试。");
+  }
+  const dur = audioBuffer.duration;
+  selStart = 0; selEnd = Math.min(dur, MAX_LEN);
+  $("trackInfo").textContent = "《" + title + "》 · 总时长 " + fmt(dur) + "，在波形上拖动或用滑杆选择不超过 30 秒的片段。";
+  $("editCard").classList.remove("hidden");
+  $("makeCard").classList.remove("hidden");
+  computePeaks(); syncSliders(); drawWave();
+  setStatus($("status1"), "音乐提取成功，请选择片段。");
+  $("editCard").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function computePeaks() {
+  const ch = audioBuffer.getChannelData(0);
+  const N = 600, block = Math.max(1, Math.floor(ch.length / N));
+  peaks = [];
+  for (let i = 0; i < N; i++) {
+    let mx = 0;
+    for (let j = 0; j < block; j += Math.max(1, block >> 4)) {
+      const v = Math.abs(ch[i * block + j] || 0);
+      if (v > mx) mx = v;
+    }
+    peaks.push(mx);
+  }
+}
+
+function drawWave(playheadSec) {
+  const cv = $("wave"), dpr = window.devicePixelRatio || 1;
+  const w = cv.clientWidth, h = cv.clientHeight;
+  if (cv.width !== w * dpr) { cv.width = w * dpr; cv.height = h * dpr; }
+  const g = cv.getContext("2d");
+  g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  g.clearRect(0, 0, w, h);
+  const dur = audioBuffer.duration;
+  const x0 = selStart / dur * w, x1 = selEnd / dur * w;
+  g.fillStyle = "rgba(20,184,166,.16)";
+  g.fillRect(x0, 0, x1 - x0, h);
+  const bw = w / peaks.length;
+  for (let i = 0; i < peaks.length; i++) {
+    const x = i * bw, bh = Math.max(2, peaks[i] * (h - 14));
+    g.fillStyle = (x >= x0 && x <= x1) ? "#0d9488" : "rgba(23,53,44,.28)";
+    g.fillRect(x, (h - bh) / 2, Math.max(1, bw - 0.6), bh);
+  }
+  g.fillStyle = "#0f766e";
+  g.fillRect(x0 - 1.5, 0, 3, h); g.fillRect(x1 - 1.5, 0, 3, h);
+  if (playheadSec != null) {
+    g.fillStyle = "#ec4899";
+    g.fillRect(playheadSec / dur * w - 1, 0, 2, h);
+  }
+  $("tStart").textContent = fmt(selStart);
+  $("tEnd").textContent = fmt(selEnd);
+  $("tLen").textContent = fmt(selEnd - selStart);
+}
+
+function clampSel() {
+  const dur = audioBuffer.duration;
+  selStart = Math.max(0, Math.min(selStart, dur - 0.5));
+  selEnd = Math.max(selStart + 0.5, Math.min(selEnd, dur));
+  if (selEnd - selStart > MAX_LEN) selEnd = selStart + MAX_LEN;
+}
+function syncSliders() {
+  const dur = audioBuffer.duration;
+  $("startRange").value = Math.round(selStart / dur * 1000);
+  $("endRange").value = Math.round(selEnd / dur * 1000);
+}
+$("startRange").oninput = e => {
+  selStart = e.target.value / 1000 * audioBuffer.duration;
+  if (selEnd - selStart > MAX_LEN) selEnd = selStart + MAX_LEN;
+  if (selStart >= selEnd - 0.5) selStart = selEnd - 0.5;
+  clampSel(); syncSliders(); drawWave();
+};
+$("endRange").oninput = e => {
+  selEnd = e.target.value / 1000 * audioBuffer.duration;
+  if (selEnd - selStart > MAX_LEN) selStart = selEnd - MAX_LEN;
+  if (selEnd <= selStart + 0.5) selEnd = selStart + 0.5;
+  clampSel(); syncSliders(); drawWave();
+};
+
+/* 波形拖动：靠近手柄拖手柄，中间拖动整体移动 */
+(function () {
+  const cv = $("wave"); let drag = null;
+  function posSec(e) {
+    const r = cv.getBoundingClientRect();
+    const x = (e.touches ? e.touches[0].clientX : e.clientX) - r.left;
+    return { sec: x / r.width * audioBuffer.duration, px: x, w: r.width };
+  }
+  function down(e) {
+    if (!audioBuffer) return;
+    const { sec, px, w } = posSec(e), dur = audioBuffer.duration;
+    const pxStart = selStart / dur * w, pxEnd = selEnd / dur * w;
+    if (Math.abs(px - pxStart) < 22) drag = { mode: "start" };
+    else if (Math.abs(px - pxEnd) < 22) drag = { mode: "end" };
+    else if (px > pxStart && px < pxEnd) drag = { mode: "move", offset: sec - selStart };
+    else { selStart = sec; selEnd = Math.min(dur, sec + Math.min(MAX_LEN, selEnd - selStart || MAX_LEN)); drag = { mode: "end" }; clampSel(); syncSliders(); drawWave(); }
+    e.preventDefault();
+  }
+  function move(e) {
+    if (!drag || !audioBuffer) return;
+    const { sec } = posSec(e), dur = audioBuffer.duration, len = selEnd - selStart;
+    if (drag.mode === "start") selStart = Math.min(sec, selEnd - 0.5);
+    else if (drag.mode === "end") selEnd = Math.max(sec, selStart + 0.5);
+    else { selStart = Math.max(0, Math.min(sec - drag.offset, dur - len)); selEnd = selStart + len; }
+    if (selEnd - selStart > MAX_LEN) { if (drag.mode === "start") selStart = selEnd - MAX_LEN; else selEnd = selStart + MAX_LEN; }
+    clampSel(); syncSliders(); drawWave();
+    e.preventDefault();
+  }
+  cv.addEventListener("touchstart", down, { passive: false });
+  cv.addEventListener("touchmove", move, { passive: false });
+  cv.addEventListener("touchend", () => drag = null);
+  cv.addEventListener("mousedown", down);
+  cv.addEventListener("mousemove", move);
+  window.addEventListener("mouseup", () => drag = null);
+})();
+
+$("fadeIn").oninput = e => $("fadeInVal").textContent = (e.target.value / 10).toFixed(1) + "s";
+$("fadeOut").oninput = e => $("fadeOutVal").textContent = (e.target.value / 10).toFixed(1) + "s";
+
+/* ---------- 试听 ---------- */
+function stopPreview() {
+  if (previewSrc) { try { previewSrc.stop(); } catch (e) {} previewSrc = null; }
+  if (previewTimer) { cancelAnimationFrame(previewTimer); previewTimer = null; }
+  $("previewBtn").textContent = "▶ 试听片段";
+  if (audioBuffer) drawWave();
+}
+$("previewBtn").onclick = () => {
+  if (previewSrc) { stopPreview(); return; }
+  const ctx = getCtx(), len = selEnd - selStart;
+  const fadeIn = $("fadeIn").value / 10, fadeOut = $("fadeOut").value / 10;
+  const src = ctx.createBufferSource(); src.buffer = audioBuffer;
+  const gain = ctx.createGain(); const t0 = ctx.currentTime + 0.05;
+  gain.gain.setValueAtTime(fadeIn > 0 ? 0 : 1, t0);
+  if (fadeIn > 0) gain.gain.linearRampToValueAtTime(1, t0 + Math.min(fadeIn, len));
+  if (fadeOut > 0) {
+    gain.gain.setValueAtTime(1, t0 + Math.max(0, len - fadeOut));
+    gain.gain.linearRampToValueAtTime(0, t0 + len);
+  }
+  src.connect(gain).connect(ctx.destination);
+  src.start(t0, selStart, len + 0.1);
+  previewSrc = src; previewStartAt = t0;
+  $("previewBtn").textContent = "⏸ 停止试听";
+  src.onended = () => { if (previewSrc === src) stopPreview(); };
+  (function tick() {
+    if (!previewSrc) return;
+    const pos = selStart + (ctx.currentTime - previewStartAt);
+    if (pos <= selEnd) drawWave(pos);
+    previewTimer = requestAnimationFrame(tick);
+  })();
+};
+
+/* ---------- 生成 MP3 ---------- */
+$("makeBtn").onclick = async () => {
+  if (typeof lamejs === "undefined") {
+    setStatus($("status3"), "MP3 编码组件（lamejs）加载失败，请检查网络后刷新页面重试。", true);
+    return;
+  }
+  stopPreview();
+  const btn = $("makeBtn"); btn.disabled = true;
+  setStatus($("status3"), "正在生成铃声…");
+  try {
+    await new Promise(r => setTimeout(r, 30)); // 让状态先渲染
+    const sr = audioBuffer.sampleRate;
+    const startSamp = Math.floor(selStart * sr), endSamp = Math.floor(selEnd * sr);
+    const n = endSamp - startSamp;
+    const fadeInSamp = Math.floor($("fadeIn").value / 10 * sr);
+    const fadeOutSamp = Math.floor($("fadeOut").value / 10 * sr);
+    const chL = audioBuffer.getChannelData(0);
+    const chR = audioBuffer.numberOfChannels > 1 ? audioBuffer.getChannelData(1) : chL;
+    const left = new Int16Array(n), right = new Int16Array(n);
+    for (let i = 0; i < n; i++) {
+      let g = 1;
+      if (fadeInSamp > 0 && i < fadeInSamp) g = Math.min(g, i / fadeInSamp);
+      if (fadeOutSamp > 0 && i > n - fadeOutSamp) g = Math.min(g, (n - i) / fadeOutSamp);
+      left[i] = Math.max(-32768, Math.min(32767, chL[startSamp + i] * g * 32767));
+      right[i] = Math.max(-32768, Math.min(32767, chR[startSamp + i] * g * 32767));
+    }
+    const enc = new lamejs.Mp3Encoder(2, sr, 128);
+    const parts = [], BLOCK = 1152;
+    for (let i = 0; i < n; i += BLOCK) {
+      const d = enc.encodeBuffer(left.subarray(i, i + BLOCK), right.subarray(i, i + BLOCK));
+      if (d.length) parts.push(new Uint8Array(d));
+    }
+    const tail = enc.flush();
+    if (tail.length) parts.push(new Uint8Array(tail));
+    resultBlob = new Blob(parts, { type: "audio/mpeg" });
+    resultName = (trackTitle.replace(/[\\/:*?"<>|]/g, "_") || "ringtone") + ".mp3";
+    const audio = $("resultAudio");
+    audio.src = URL.createObjectURL(resultBlob);
+    audio.classList.remove("hidden");
+    $("shareBtn").classList.remove("hidden");
+    setStatus($("status3"), "铃声已生成（" + fmt(selEnd - selStart) + "，" + (resultBlob.size / 1024).toFixed(0) + " KB）。点下方按钮分享/保存，再按说明设为铃声。");
+  } catch (e) {
+    setStatus($("status3"), "生成失败：" + e.message, true);
+  } finally { btn.disabled = false; }
+};
+
+$("shareBtn").onclick = async () => {
+  if (!resultBlob) return;
+  const file = new File([resultBlob], resultName, { type: "audio/mpeg" });
+  if (navigator.canShare && navigator.canShare({ files: [file] })) {
+    try { await navigator.share({ files: [file], title: resultName }); return; }
+    catch (e) { if (e.name === "AbortError") return; }
+  }
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(resultBlob);
+  a.download = resultName;
+  document.body.appendChild(a); a.click(); a.remove();
+  setStatus($("status3"), "已开始下载。下载后在「文件」App 里长按该文件 → 共享 →「用作铃声」（iOS 26+）。");
+};
+
+window.addEventListener("resize", () => { if (audioBuffer) drawWave(); });
+</script>
+</body>
+</html>
