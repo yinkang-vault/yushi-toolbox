@@ -1,1 +1,1 @@
-{"versionCode":10,"versionName":"4.5","apkUrl":"https://github.com/yinkang-vault/yushi-toolbox/releases/download/V4.5/yushi-toolbox.apk","notes":"新增自动更新功能：有新版本时打开 App 会自动提示，点一下即可在 App 内下载安装；设置页也可手动检查更新。","force":false}
+{"versionCode":11,"versionName":"4.6","apkUrl":"https://github.com/yinkang-vault/yushi-toolbox/releases/download/V4.6/yushi-toolbox.apk","notes":"「视频提取音频」和「音频截取」新增视频链接提取音频：粘贴抖音/B站/微博/小红书/X/YouTube 等分享链接即可解析提取音频；音频截取可把链接音频直接载入做来电/短信铃声。","force":false}
