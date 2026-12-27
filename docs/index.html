@@ -164,6 +164,7 @@
 
 <script>
 "use strict";
+if ("serviceWorker" in navigator) { navigator.serviceWorker.register("sw.js").catch(()=>{}); }
 const $ = id => document.getElementById(id);
 const MAX_LEN = 30;
 let audioCtx = null, audioBuffer = null, trackTitle = "铃声";
@@ -189,6 +190,92 @@ $("saveApiBtn").onclick = () => {
   setStatus($("statusApi"), v ? "已保存：" + v : "已清空，将使用上传文件方式。");
 };
 
+
+/* ---------- 抖音客户端直连解析（不经解析服务，国内免 VPN） ---------- */
+const CORS_PROXIES = [
+  u => "https://api.allorigins.win/raw?url=" + encodeURIComponent(u),
+  u => "https://api.codetabs.com/v1/proxy?quest=" + encodeURIComponent(u),
+  u => "https://corsproxy.io/?url=" + encodeURIComponent(u),
+];
+function fetchTimeout(url, ms) {
+  const c = new AbortController();
+  const t = setTimeout(() => c.abort(), ms || 8000);
+  return fetch(url, { signal: c.signal }).finally(() => clearTimeout(t));
+}
+async function fetchViaProxies(url, errors, label) {
+  for (let i = 0; i < CORS_PROXIES.length; i++) {
+    try {
+      setStatus($("status1"), "代理解析中（" + label + "，通道 " + (i+1) + "/" + CORS_PROXIES.length + "）…");
+      const r = await fetchTimeout(CORS_PROXIES[i](url), 8000);
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r;
+    } catch (e) { errors.push(label + "代理" + (i+1) + ": " + (e.name === "AbortError" ? "超时" : e.message)); }
+  }
+  return null;
+}
+function douyinIdFrom(text) {
+  const m = text.match(/\/video\/(\d{10,})/) || text.match(/[?&](?:modal_id|item_ids|aweme_id)=(\d{10,})/)
+    || text.match(/"aweme_id"\s*:\s*"?(\d{10,})/);
+  return m ? m[1] : "";
+}
+function isDouyinUrl(u) { return /(^|\.)(douyin\.com|iesdouyin\.com)$/.test(new URL(u).hostname); }
+async function parseDouyinDirect(url, errors) {
+  let id = douyinIdFrom(url);
+  if (!id) {
+    // 短链：直连跟随重定向后 resp.url 可能带 id（跨域 CORS 失败则走代理拿页面文本找 id）
+    setStatus($("status1"), "正在直连解析抖音短链…");
+    try {
+      const r = await fetchTimeout(url, 8000);
+      id = douyinIdFrom(r.url || "") || douyinIdFrom(await r.text());
+    } catch (e) { errors.push("短链直连: " + (e.name === "AbortError" ? "超时" : e.message)); }
+    if (!id) {
+      const r = await fetchViaProxies(url, errors, "短链");
+      if (r) id = douyinIdFrom(r.url || "") || douyinIdFrom(await r.text());
+    }
+    if (!id) throw new Error("未能从抖音链接中提取视频 ID");
+  }
+  const api = "https://www.iesdouyin.com/web/api/v2/aweme/iteminfo/?item_ids=" + id;
+  let data = null;
+  setStatus($("status1"), "正在直连解析抖音…");
+  try {
+    const r = await fetchTimeout(api, 8000);
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    data = await r.json();
+  } catch (e) {
+    errors.push("抖音接口直连: " + (e.name === "AbortError" ? "超时" : e.message));
+    const r = await fetchViaProxies(api, errors, "抖音接口");
+    if (r) data = await r.json().catch(() => null);
+  }
+  const item = data && data.item_list && data.item_list[0];
+  if (!item) throw new Error("抖音接口未返回视频信息（可能已删除或需登录）");
+  const unesc = u => u ? u.replace(/\\u0026/g, "&").replace(/\\\//g, "/") : "";
+  let media = "";
+  const music = item.music && item.music.play_url && item.music.play_url.url_list;
+  if (music && music[0]) media = unesc(music[0]);
+  if (!media) {
+    const play = item.video && item.video.play_addr && item.video.play_addr.url_list;
+    if (play && play[0]) media = unesc(play[0]).replace("playwm", "play");
+  }
+  if (!media) throw new Error("没有找到可提取的音乐源");
+  return { title: (item.desc || "抖音视频").slice(0, 40), mediaUrl: media };
+}
+async function downloadMedia(mediaUrl, api, errors) {
+  setStatus($("status1"), "正在直连下载音乐…");
+  try { return await downloadWithProgress(mediaUrl); }
+  catch (e) { errors.push("媒体直连: " + e.message); }
+  for (let i = 0; i < CORS_PROXIES.length; i++) {
+    try {
+      setStatus($("status1"), "代理下载中（通道 " + (i+1) + "/" + CORS_PROXIES.length + "）…");
+      return await downloadWithProgress(CORS_PROXIES[i](mediaUrl));
+    } catch (e) { errors.push("媒体代理" + (i+1) + ": " + e.message); }
+  }
+  if (api) {
+    setStatus($("status1"), "正在经解析服务下载…");
+    return await downloadWithProgress(api + "/proxy?url=" + encodeURIComponent(mediaUrl));
+  }
+  throw new Error("媒体下载全部失败");
+}
+
 /* ---------- 输入：链接解析 ---------- */
 function extractUrl(text) {
   const m = text.match(/https?:\/\/[^\s"'<>]+/);
@@ -198,13 +285,29 @@ $("parseBtn").onclick = async () => {
   const api = (localStorage.getItem("ringtone_api") || "https://ringtone-parse.shiyk1986.workers.dev").replace(/\/+$/, "");
   const url = extractUrl($("linkInput").value);
   if (!url) { setStatus($("status1"), "请先粘贴视频链接。", true); return; }
-  if (!api) {
-    setStatus($("status1"), "还没有配置解析服务，链接解析暂时用不了。\n请按页面底部「解析服务设置」部署免费的 Cloudflare Worker 后填入地址；或先用下面的「上传视频 / 音频文件」方式。", true);
-    $("settingsBox").open = true;
-    return;
-  }
   const btn = $("parseBtn"); btn.disabled = true;
+  const errors = [];
   try {
+    if (isDouyinUrl(url)) {
+      // 抖音优先浏览器直连（国内免 VPN），失败回退解析服务
+      try {
+        const d = await parseDouyinDirect(url, errors);
+        trackTitle = d.title;
+        setStatus($("status1"), "已解析：" + trackTitle + "\n正在下载音乐…");
+        const buf = await downloadMedia(d.mediaUrl, api, errors);
+        await loadAudio(buf, trackTitle);
+        return;
+      } catch (e) {
+        errors.push("抖音直连: " + e.message);
+        if (!api) throw e;
+        setStatus($("status1"), "直连解析失败，改走解析服务…");
+      }
+    }
+    if (!api) {
+      setStatus($("status1"), "还没有配置解析服务，链接解析暂时用不了。\n请按页面底部「解析服务设置」部署免费的 Cloudflare Worker 后填入地址；或先用下面的「上传视频 / 音频文件」方式。", true);
+      $("settingsBox").open = true;
+      return;
+    }
     setStatus($("status1"), "正在解析链接…");
     const resp = await fetch(api + "/parse?url=" + encodeURIComponent(url));
     const data = await resp.json().catch(() => null);
@@ -216,7 +319,8 @@ $("parseBtn").onclick = async () => {
     const buf = await downloadWithProgress(api + "/proxy?url=" + encodeURIComponent(mediaUrl));
     await loadAudio(buf, trackTitle);
   } catch (e) {
-    setStatus($("status1"), "解析失败：" + e.message + "\n可换个链接重试，或用上传文件方式。", true);
+    const detail = errors.length ? "\n失败明细：" + errors.join("；") : "";
+    setStatus($("status1"), "解析失败：" + e.message + detail + "\n可开 VPN 后重试，或用上传文件方式。", true);
   } finally { btn.disabled = false; $("dlBar").style.display = "none"; }
 };
 
