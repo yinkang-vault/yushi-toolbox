@@ -183,7 +183,7 @@ function getCtx() {
 }
 
 /* ---------- 设置 ---------- */
-$("apiInput").value = localStorage.getItem("ringtone_api") || "https://ringtone-parse.shiyk1986.workers.dev";
+$("apiInput").value = localStorage.getItem("ringtone_api") || "https://hnbzjnfszeolmkiqvuwj.supabase.co/functions/v1/ringtone";
 $("saveApiBtn").onclick = () => {
   const v = $("apiInput").value.trim().replace(/\/+$/, "");
   localStorage.setItem("ringtone_api", v);
@@ -282,7 +282,7 @@ function extractUrl(text) {
   return m ? m[0] : "";
 }
 $("parseBtn").onclick = async () => {
-  const api = (localStorage.getItem("ringtone_api") || "https://ringtone-parse.shiyk1986.workers.dev").replace(/\/+$/, "");
+  const api = (localStorage.getItem("ringtone_api") || "https://hnbzjnfszeolmkiqvuwj.supabase.co/functions/v1/ringtone").replace(/\/+$/, "");
   const url = extractUrl($("linkInput").value);
   if (!url) { setStatus($("status1"), "请先粘贴视频链接。", true); return; }
   const btn = $("parseBtn"); btn.disabled = true;
