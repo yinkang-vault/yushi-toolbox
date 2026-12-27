@@ -1,6 +1,6 @@
 // 视频转铃声离线缓存：页面 network-first 回退 cache，lamejs cache-first。
 // 更新页面后把 VERSION +1，旧缓存会被清掉。
-const VERSION = "v1";
+const VERSION = "v2";
 const CACHE = "ringtone-" + VERSION;
 const LAME = "https://cdn.jsdelivr.net/npm/lamejs@1.2.1/lame.min.js";
 
