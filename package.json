@@ -1,0 +1,8 @@
+{
+  "name": "ringtone-parse",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node docs/render-server.mjs"
+  }
+}
