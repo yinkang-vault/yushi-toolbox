@@ -1,1 +1,1 @@
-{"versionCode":20,"versionName":"5.5","apkUrl":"https://github.com/yinkang-vault/yushi-toolbox/releases/download/V5.5/yushi-toolbox-v5.5.apk","notes":"图片去背景新增换背景：纯色/渐变/原图模糊/自定义图片，主体可拖动调大小。","force":false}
+{"versionCode":21,"versionName":"5.6","apkUrl":"https://github.com/yinkang-vault/yushi-toolbox/releases/download/V5.6/yushi-toolbox-v5.6.apk","notes":"修复账号登录卡住：登录不再被云同步阻塞，失败明确显示原因。","force":false}
